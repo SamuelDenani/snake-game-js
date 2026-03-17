@@ -1,0 +1,70 @@
+:root {
+  background-color: #242424;
+}
+
+body {
+  place-items: center;
+  place-content: center;
+  height: 100vh;
+  margin: 0;
+}
+
+canvas {
+  image-rendering: pixelated;
+
+  height: calc(100vh - 4rem);
+  width: calc(100vh - 4rem);
+
+  --angle: 0deg;
+  border-image: linear-gradient(var(--angle), #cc4747, #4949dd, #71f77c) 1 / 4px;
+  animation: 6s rotate linear infinite;
+}
+
+@keyframes rotate {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.points {
+  display: block;
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+
+  color: #4949dd;
+  font-size: 96px;
+  font-weight: 700;
+  font-family: sans-serif;
+  text-align: center;
+  text-decoration: underline;
+  text-shadow: #71f77c 2px 2px 2px, #cc4747 4px 4px 2px;
+  border-image: linear-gradient(var(--angle), #cc4747, #4949dd, #71f77c) 1 / 4px;
+  border-radius: 100%;
+  animation: 6s rotate linear infinite;
+
+  padding: 1rem;
+  width: 120px;
+}
+
+.state {
+  display: block;
+  position: fixed;
+  color: #fff;
+  font-size: 72px;
+  font-weight: 700;
+  font-family: sans-serif;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+}
